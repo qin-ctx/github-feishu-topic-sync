@@ -1,0 +1,33 @@
+name: "GitHub to Feishu Topic Sync"
+description: "Sync GitHub issues and pull requests into Feishu topic threads."
+author: "qin-ctx"
+
+inputs:
+  feishu_app_id:
+    description: "Feishu app ID"
+    required: true
+  feishu_app_secret:
+    description: "Feishu app secret"
+    required: true
+  feishu_chat_id:
+    description: "Target Feishu chat_id"
+    required: true
+  redis_url:
+    description: "Redis connection URL, e.g. rediss://default:password@host:6379/0"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run GitHub -> Feishu topic sync
+      shell: bash
+      env:
+        FEISHU_APP_ID: ${{ inputs.feishu_app_id }}
+        FEISHU_APP_SECRET: ${{ inputs.feishu_app_secret }}
+        FEISHU_CHAT_ID: ${{ inputs.feishu_chat_id }}
+        REDIS_URL: ${{ inputs.redis_url }}
+      run: python "$GITHUB_ACTION_PATH/src/github_feishu_topic_sync/sync.py"
+
+branding:
+  icon: "message-circle"
+  color: "blue"
